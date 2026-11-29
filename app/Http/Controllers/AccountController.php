@@ -41,13 +41,16 @@ class AccountController extends Controller
             'password.different' => 'Kies een ander wachtwoord dan je huidige.',
         ]);
 
+        // Eerst tellen, dan pas controleren: zo helpen veel gelijktijdige pogingen niet
+        if (RateLimiter::increment($teller, 3600) > InlogController::MAX_CODES) {
+            return back()->withErrors(['huidig' => 'Te veel mislukte pogingen. Probeer het over een uur opnieuw.']);
+        }
+
         // De code pas verbruiken als het huidige wachtwoord klopt.
         $goed = Hash::check($gegevens['huidig'], $gebruiker->password)
             && $gebruiker->totp_geheim
             && InlogController::codeKlopt($gebruiker, $gegevens['code']);
         if (! $goed) {
-            RateLimiter::hit($teller, 3600);
-
             return back()->withErrors(['huidig' => 'Je huidige wachtwoord of de code klopt niet. Typ de code die de app nu laat zien.']);
         }
         RateLimiter::clear($teller);
