@@ -22,7 +22,7 @@ Eerst lokaal proberen (PHP 8.3 en Composer nodig):
 git clone https://github.com/geo-tijm/marketing-dashboard.git
 cd marketing-dashboard
 composer install
-php artisan dashboard:installeer --url=http://localhost:8000
+php artisan dashboard:installeer --lokaal --url=http://localhost:8000
 php artisan serve
 ```
 
@@ -50,6 +50,8 @@ De volledige uitleg, van server tot eerste post, staat in de gidsen:
 
 - Sleutels van LinkedIn en Meta staan versleuteld in de database. De sleutel voor Claude en de app-sleutel staan alleen in `.env`.
 - Inloggen vraagt een wachtwoord en een code uit je authenticator-app.
+- De sleutel voor Claude (`MARKETING_API_TOKEN`) geeft toegang tot alles behalve het scherm zelf: posts, plaatsen en de koppelingen. Deel hem met niemand; maak een nieuwe met `php artisan api:sleutel` als je twijfelt.
+- Standaard toont het dashboard geen foutdetails (`APP_DEBUG=false`). Zet dat alleen lokaal aan.
 - Claude zet posts als concept klaar. Plaatsen gebeurt alleen als jij dat zegt, in het dashboard of in het gesprek met Claude.
 - Zelf een probleem gevonden? Meld het via een issue zonder details, en vraag om een veilige manier om ze te sturen.
 

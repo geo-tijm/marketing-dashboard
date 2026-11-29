@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\MetaPost;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -162,10 +163,14 @@ class MetaPlaatsen
 
     private static function stuur(string $pad, array $velden, ?string $token = null): array
     {
-        $antwoord = Http::asForm()->timeout(60)->post(
-            'https://graph.facebook.com/'.config('marketing.meta.versie').'/'.$pad,
-            $velden + ['access_token' => $token ?? Meta::token()]
-        );
+        try {
+            $antwoord = Http::asForm()->timeout(60)->post(
+                'https://graph.facebook.com/'.config('marketing.meta.versie').'/'.$pad,
+                $velden + ['access_token' => $token ?? Meta::token()]
+            );
+        } catch (ConnectionException) {
+            throw new RuntimeException('geen verbinding met Meta');
+        }
         $json = $antwoord->json() ?? [];
         if (! $antwoord->successful() || isset($json['error'])) {
             throw new RuntimeException($json['error']['error_user_msg'] ?? $json['error']['message'] ?? ('code '.$antwoord->status()));

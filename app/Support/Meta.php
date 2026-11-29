@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Koppeling;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
@@ -81,9 +82,14 @@ class Meta
     /** GET op de Graph API met de sleutel van de systeemgebruiker. */
     public static function lees(string $pad, array $velden = [], ?string $token = null): array
     {
-        $antwoord = Http::timeout(20)->get(self::basis().'/'.ltrim($pad, '/'), $velden + [
-            'access_token' => $token ?? self::token(),
-        ]);
+        try {
+            $antwoord = Http::timeout(20)->get(self::basis().'/'.ltrim($pad, '/'), $velden + [
+                'access_token' => $token ?? self::token(),
+            ]);
+        } catch (ConnectionException) {
+            // Geen foutmelding met de URL: daar staat de sleutel in
+            return ['error' => ['message' => 'Geen verbinding met Meta']];
+        }
 
         return $antwoord->json() ?? ['error' => ['message' => 'Geen antwoord ('.$antwoord->status().')']];
     }

@@ -47,6 +47,8 @@ Liever met de hand? Kopieer `.env.example` naar `.env`, draai `php artisan key:g
 
 Laat `.env` nooit in Git of in een openbare map terechtkomen. Er staan sleutels in.
 
+**Achter een proxy?** Draait je hosting nginx voor Apache, of zit er een Cloudflare-achtige dienst voor, zet dan het adres van die proxy in `TRUSTED_PROXIES` (bijvoorbeeld `127.0.0.1`). Anders ziet het dashboard alle bezoekers als hetzelfde adres en tellen de inloglimieten voor iedereen samen. Zonder proxy laat je hem leeg; dan kan niemand met een vals adres de limieten omzeilen.
+
 ## 4. Database en mappen
 
 Heb je het installatiecommando gebruikt, dan staan database en tabellen er al. Met de hand:

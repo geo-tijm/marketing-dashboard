@@ -6,7 +6,7 @@ Werk je met Claude Code? Dan kan Claude het meeste werk doen. Jij doet alleen wa
 
 Wil je eerst zien hoe het werkt, zonder server? Open Claude Code in een lege map en plak:
 
-> Haal https://github.com/geo-tijm/marketing-dashboard op in een map `marketingdashboard`. Lees README.md en docs/installeren.md. Installeer het lokaal: `composer install`, dan `php artisan dashboard:installeer --url=http://localhost:8000`, en start het met `php artisan serve`. Vertel me waar ik de code voor /instellen vind. Plaats niets en verander niets buiten die map.
+> Haal https://github.com/geo-tijm/marketing-dashboard op in een map `marketingdashboard`. Lees README.md en docs/installeren.md. Installeer het lokaal: `composer install`, dan `php artisan dashboard:installeer --lokaal --url=http://localhost:8000`, en start het met `php artisan serve`. Vertel me waar ik de code voor /instellen vind. Plaats niets en verander niets buiten die map.
 
 Je hebt PHP 8.3 en Composer nodig. Heb je die niet, vraag Claude dan om ze te installeren, of gebruik [Laravel Herd](https://herd.laravel.com) (Windows en Mac).
 

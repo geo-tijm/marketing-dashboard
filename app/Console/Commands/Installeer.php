@@ -13,7 +13,8 @@ class Installeer extends Command
 {
     protected $signature = 'dashboard:installeer
         {--url= : Het adres van het dashboard, bijvoorbeeld https://marketing.jouwbedrijf.nl}
-        {--productie : Voor een server: APP_ENV=production en APP_DEBUG=false}';
+        {--lokaal : Voor op je eigen pc: APP_ENV=local en APP_DEBUG=true}
+        {--productie : Voor een server (dit is ook de standaard)}';
 
     protected $description = 'Installeer het dashboard: .env, sleutels, database en tabellen';
 
@@ -45,8 +46,14 @@ class Installeer extends Command
             }
             $nieuw['APP_URL'] = rtrim($url, '/');
         }
-        if ($this->option('productie')) {
+        // .env.example staat al veilig (geen foutdetails op het scherm). Alleen met een vlag veranderen.
+        if ($this->option('lokaal')) {
+            $nieuw += ['APP_ENV' => 'local', 'APP_DEBUG' => 'true'];
+        } elseif ($this->option('productie')) {
             $nieuw += ['APP_ENV' => 'production', 'APP_DEBUG' => 'false', 'LOG_LEVEL' => 'warning'];
+        }
+        if (str_starts_with((string) ($nieuw['APP_URL'] ?? ''), 'https://')) {
+            $nieuw['SESSION_SECURE_COOKIE'] = 'true';
         }
         foreach ($nieuw as $sleutel => $waarde) {
             $this->zet($env, $sleutel, $waarde);
@@ -73,7 +80,7 @@ class Installeer extends Command
             $this->line('2. De geplande taak was al ingesteld. Kwijt? Haal CRON_SLEUTEL_HASH uit .env en draai dit opnieuw.');
         }
         $this->line('3. Koppel LinkedIn, Instagram en Facebook, en Claude: zie docs/ of Instellingen in het dashboard.');
-        if ($this->option('productie')) {
+        if (! $this->option('lokaal')) {
             $this->line('4. Draai daarna php artisan config:cache en php artisan route:cache.');
         }
 

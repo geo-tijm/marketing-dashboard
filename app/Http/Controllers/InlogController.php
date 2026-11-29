@@ -64,13 +64,12 @@ class InlogController extends Controller
             return redirect('/inloggen/app');
         }
         $teller = 'code|'.$gebruiker->id;
-        if (RateLimiter::tooManyAttempts($teller, self::MAX_CODES)) {
+        // Eerst tellen, dan pas controleren: zo helpen veel gelijktijdige pogingen niet
+        if (RateLimiter::increment($teller, 3600) > self::MAX_CODES) {
             return back()->withErrors(['code' => 'Te veel mislukte pogingen. Probeer het over een uur opnieuw.']);
         }
 
         if (! self::codeKlopt($gebruiker, (string) $request->input('code'))) {
-            RateLimiter::hit($teller, 3600);
-
             return back()->withErrors(['code' => 'Deze code klopt niet. Typ de code die de app nu laat zien.']);
         }
         RateLimiter::clear($teller);
