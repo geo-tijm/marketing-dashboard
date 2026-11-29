@@ -8,6 +8,7 @@
     ['/ideeen', 'Ideeën', str_starts_with($pad, 'ideeen'), \App\Models\Idee::where('status', 'klaar')->count() ?: null],
     ['/posts', 'LinkedIn', str_starts_with($pad, 'posts'), \App\Models\Post::where('status', 'concept')->count() ?: null],
     ['/meta', 'Instagram & Facebook', str_starts_with($pad, 'meta'), \App\Models\MetaPost::where('status', 'mislukt')->count() ?: null],
+    ['/instellingen', 'Instellingen', str_starts_with($pad, 'instellingen'), null],
   ];
 @endphp
 
@@ -15,20 +16,19 @@
 <div class="schil">
   <aside class="zij">
     <div class="zij-merk">
-      @if ($huisstijl['logo'])<img class="zij-logo" src="/logo" alt="">@endif
-      <span class="kop-naam">{{ $huisstijl['merknaam'] }}</span>
-      <span class="zij-sub">Marketing</span>
+      @if ($huisstijl['logo'])<img class="zij-logo" src="/logo" alt="">@else<span class="merkteken" aria-hidden="true">{{ mb_strtoupper(mb_substr($huisstijl['merknaam'], 0, 1)) }}</span>@endif
+      <span class="zij-namen"><span class="kop-naam">{{ $huisstijl['merknaam'] }}</span>
+      <span class="zij-sub">Marketing</span></span>
     </div>
     <nav class="menu">
       @foreach ($nav as [$href, $naam, $actief, $badge])
         <a href="{{ $href }}" @class(['menu-item', 'actief' => $actief])>
-          <span>{{ $naam }}</span>
+          <span class="menu-naam">@include('icoon', ['naam' => $href])<span>{{ $naam }}</span></span>
           @if ($badge)<span class="badge" title="Concepten die op je wachten">{{ $badge }}</span>@endif
         </a>
       @endforeach
     </nav>
     <div class="zij-uit zij-onder">
-      <a href="/instellingen" class="link-knop">Instellingen</a>
       <a href="/account" class="link-knop">Account</a>
       <form method="post" action="/uitloggen">@csrf<button class="link-knop">Uitloggen</button></form>
     </div>

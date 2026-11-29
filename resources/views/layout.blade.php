@@ -7,7 +7,8 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ $huisstijl['merknaam'] }}</title>
 @if ($huisstijl['logo'])<link rel="icon" href="/logo">@else<link rel="icon" href="/favicon.svg" type="image/svg+xml">@endif
-<link rel="stylesheet" href="/stijl.css?v=17">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stijl.css?v=18">
 <style>:root { --blauw: {{ \App\Support\Instellingen::leesbareKleur($huisstijl['kleur']) }}; }</style>
 </head>
 <body>
