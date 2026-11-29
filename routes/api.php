@@ -3,6 +3,10 @@
 use App\Http\Controllers\ApiController;
 use App\Http\Controllers\IdeeApiController;
 use App\Http\Controllers\McpController;
+use App\Http\Controllers\ResultatenController;
+use App\Models\Post;
+use App\Models\Resultaat;
+use Illuminate\Http\Request;
 use App\Http\Controllers\MetaApiController;
 use App\Http\Middleware\ApiToken;
 use App\Models\User;
@@ -61,6 +65,22 @@ Route::middleware([ApiToken::class, 'throttle:api'])->group(function () {
     });
     // Een post op LinkedIn zetten: meteen, of met "moment" op een later tijdstip
     Route::post('/posts/{post}/linkedin', [ApiController::class, 'linkedin']);
+
+    // Resultaten: wat de posts deden, zodat Claude ziet wat werkt. LinkedIn-cijfers kun je ook doorgeven.
+    Route::get('/resultaten', function (Request $request) {
+        $periode = in_array($request->query('periode'), ['30', '90', 'alles'], true) ? $request->query('periode') : '90';
+
+        return ['resultaten' => ResultatenController::rijen($periode)->map(fn ($r) => [
+            'kanaal' => $r['kanaal'], 'titel' => $r['titel'], 'op' => $r['op']?->toIso8601String(), 'url' => $r['extern'],
+            'cijfers' => $r['resultaat']?->only(Resultaat::CIJFERS),
+            'interacties' => $r['resultaat']?->interacties(),
+        ])];
+    });
+    Route::post('/posts/{post}/resultaat', function (Request $request, Post $post) {
+        $r = ResultatenController::bewaarLinkedIn($post, $request->validate(ResultatenController::regels()));
+
+        return ['id' => $r->id, 'interacties' => $r->interacties()];
+    });
 
     // Controle van de koppeling met Meta; plaatst niets
     Route::get('/meta/status', fn () => response()->json(Meta::status() + ['cron_laatst' => Cache::get('meta-cron-laatst')]));

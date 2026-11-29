@@ -10,6 +10,7 @@ Gratis en open, onder de MIT-licentie. Je draait het op je eigen hosting, met je
 - **Ideeën**: onderwerpen voor later, met een datum om erop terug te komen.
 - **LinkedIn**: conceptposts met beelden en een eerste reactie. Plaatsen op je profiel, meteen of ingepland: tekst, één of meer foto's, een video of een PDF als carrousel, met de eerste reactie eronder.
 - **Instagram & Facebook**: een wachtrij die op het geplande moment vanzelf plaatst. Overslaan, aanpassen of meteen plaatsen kan altijd.
+- **Resultaten**: wat je posts deden, per kanaal. Instagram en Facebook komen vanzelf binnen; de cijfers van LinkedIn vul je bij de post in (of laat je Claude invullen).
 - **Claude**: via MCP leest Claude je schrijfregels, zet het posts klaar en plaatst het als jij ja zegt.
 - **Jouw huisstijl**: naam, logo en kleur stel je in het dashboard in.
 - Inloggen met wachtwoord en een authenticator-app.

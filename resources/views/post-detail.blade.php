@@ -64,6 +64,21 @@
       @endif
     </div>
 
+    @if ($post->status === 'gepost')
+      @php $cijfers = \App\Models\Resultaat::where('kanaal', 'linkedin')->where('post_id', $post->id)->first(); @endphp
+      <form method="post" action="/posts/{{ $post->id }}/resultaat" class="kaart cijfers-balk" id="cijfers">
+        @csrf
+        <p><b>Cijfers van LinkedIn</b> <span class="klein">Uit de statistieken onder je post.@if ($cijfers) Laatst ingevuld op {{ $cijfers->gemeten_op->timezone('Europe/Amsterdam')->translatedFormat('j M') }}.@endif</span></p>
+        <div class="cijfers-velden">
+          <label>Weergaven <input type="number" min="0" name="weergaven" value="{{ $cijfers?->weergaven }}"></label>
+          <label>Reacties <input type="number" min="0" name="likes" value="{{ $cijfers?->likes }}"></label>
+          <label>Opmerkingen <input type="number" min="0" name="opmerkingen" value="{{ $cijfers?->opmerkingen }}"></label>
+          <label>Reposts <input type="number" min="0" name="gedeeld" value="{{ $cijfers?->gedeeld }}"></label>
+        </div>
+        <div><button class="knop knop-licht">Bewaren</button></div>
+      </form>
+    @endif
+
     @if (! in_array($post->status, ['afgewezen', 'gepost']))
       <form method="post" action="/posts/{{ $post->id }}/plan" class="kaart plan-balk">
         @csrf

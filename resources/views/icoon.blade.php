@@ -13,6 +13,9 @@
   @case('/posts')
     <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>
     @break
+  @case('/resultaten')
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+    @break
   @case('/meta')
     <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>
     @break

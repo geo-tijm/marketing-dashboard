@@ -69,6 +69,7 @@ Je leest het concept de volgende ochtend in het dashboard, past aan en keurt goe
 | `posts_lezen`, `post_lezen`, `post_maken`, `post_bijwerken` | LinkedIn-posts |
 | `post_beeld_toevoegen`, `post_beelden_wissen` | Foto's, video of PDF bij een post (base64, tot 20 MB) |
 | `linkedin_plaatsen` | Op LinkedIn zetten, meteen of op een moment |
+| `resultaten`, `linkedin_cijfers` | Wat je posts deden lezen, en LinkedIn-cijfers bewaren |
 | `meta_wachtrij`, `meta_post_maken`, `meta_beeld_toevoegen`, `meta_post_bijwerken`, `meta_nu_plaatsen` | Instagram en Facebook |
 
 ## Zonder MCP

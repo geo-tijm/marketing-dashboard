@@ -267,6 +267,26 @@ class McpController extends Controller
                 'doe' => fn (array $a) => $this->api('POST', '/posts/'.(int) ($a['id'] ?? 0).'/linkedin', array_filter(['moment' => $a['moment'] ?? null])),
             ],
             [
+                'name' => 'resultaten',
+                'description' => 'Wat de geplaatste posts deden: weergaven, likes, opmerkingen, gedeeld en bewaard, per kanaal. Gebruik dit om te zien welke onderwerpen goed werken.',
+                'inputSchema' => $schema(['periode' => ['type' => 'string', 'enum' => ['30', '90', 'alles'], 'description' => 'Dagen terug (standaard 90)']]),
+                'annotations' => $leesbaar + ['title' => 'Resultaten lezen'],
+                'doe' => fn (array $a) => $this->api('GET', '/resultaten'.(isset($a['periode']) ? '?periode='.urlencode((string) $a['periode']) : '')),
+            ],
+            [
+                'name' => 'linkedin_cijfers',
+                'description' => 'Cijfers van een geposte LinkedIn-post bewaren, zoals de gebruiker ze uit de statistieken op LinkedIn doorgeeft.',
+                'inputSchema' => $schema([
+                    'id' => $getal('Id van de post'),
+                    'weergaven' => $getal('Weergaven'),
+                    'likes' => $getal('Reacties (likes)'),
+                    'opmerkingen' => $getal('Opmerkingen'),
+                    'gedeeld' => $getal('Reposts'),
+                ], ['id']),
+                'annotations' => $schrijft + ['title' => 'LinkedIn-cijfers bewaren'],
+                'doe' => fn (array $a) => $this->api('POST', '/posts/'.(int) ($a['id'] ?? 0).'/resultaat', array_intersect_key($a, array_flip(['weergaven', 'likes', 'opmerkingen', 'gedeeld']))),
+            ],
+            [
                 'name' => 'meta_wachtrij',
                 'description' => 'De wachtrij voor Instagram en Facebook van de laatste 90 dagen.',
                 'inputSchema' => $schema([]),

@@ -19,6 +19,8 @@ Het dashboard plaatst op je Facebookpagina en op het Instagram-account dat aan d
    - `pages_manage_posts`
    - `instagram_basic`
    - `instagram_content_publish`
+   - `instagram_manage_insights` (voor weergaven en bereik bij Resultaten)
+   - `read_insights`
 5. **Plakken.** Ga in het dashboard naar Instellingen, blok Instagram en Facebook, plak de sleutel en klik op **Controleren en koppelen**.
 
 Het dashboard zoekt de pagina's waar de sleutel bij kan. Is het er één, dan is hij meteen gekoppeld; zijn het er meer, dan kies je er één. Daarna zie je welke pagina en welk Instagram-account gekoppeld zijn, en of er rechten ontbreken.

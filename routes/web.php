@@ -8,6 +8,7 @@ use App\Http\Controllers\InstellingenController;
 use App\Http\Controllers\LinkedInController;
 use App\Http\Controllers\MetaController;
 use App\Http\Controllers\MetaKoppelController;
+use App\Http\Controllers\ResultatenController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/inloggen', [InlogController::class, 'toon'])->name('login')->middleware('guest');
@@ -44,6 +45,9 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/meta-koppeling/pagina', [MetaKoppelController::class, 'pagina']);
     Route::post('/meta-koppeling/controleer', [MetaKoppelController::class, 'controleer']);
     Route::post('/meta-koppeling/ontkoppelen', [MetaKoppelController::class, 'ontkoppelen']);
+    Route::get('/resultaten', [ResultatenController::class, 'index']);
+    Route::post('/resultaten/nu', [ResultatenController::class, 'nu']);
+    Route::post('/posts/{post}/resultaat', [ResultatenController::class, 'linkedin']);
     Route::get('/werk', [DashboardController::class, 'werk']);
     Route::post('/werk', [DashboardController::class, 'toevoegen']);
     Route::get('/ideeen', [IdeeController::class, 'index']);

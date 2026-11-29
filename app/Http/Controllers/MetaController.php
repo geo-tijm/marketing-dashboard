@@ -118,6 +118,7 @@ class MetaController extends Controller
         return response()->json([
             'geplaatst' => MetaPlaatsen::verwerk(),
             'linkedin' => \App\Support\LinkedInPlaatsen::verwerk(),
+            'resultaten' => \App\Support\Resultaten::misschien(),
         ]);
     }
 }

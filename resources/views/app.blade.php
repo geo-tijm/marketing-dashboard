@@ -7,6 +7,7 @@
     ['/werk', 'Wat ik deed', str_starts_with($pad, 'werk'), null],
     ['/ideeen', 'Ideeën', str_starts_with($pad, 'ideeen'), \App\Models\Idee::where('status', 'klaar')->count() ?: null],
     ['/posts', 'LinkedIn', str_starts_with($pad, 'posts'), \App\Models\Post::where('status', 'concept')->count() ?: null],
+    ['/resultaten', 'Resultaten', str_starts_with($pad, 'resultaten'), null],
     ['/meta', 'Instagram & Facebook', str_starts_with($pad, 'meta'), \App\Models\MetaPost::where('status', 'mislukt')->count() ?: null],
     ['/instellingen', 'Instellingen', str_starts_with($pad, 'instellingen'), null],
   ];

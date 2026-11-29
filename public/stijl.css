@@ -337,3 +337,26 @@ label { font-size: 13.5px; font-weight: 500; color: var(--tekst-2); }
 .inlog-kaart { padding: 28px; box-shadow: var(--schaduw-hoog); }
 @media (max-width: 760px) { .zij-onder { border-top: 0; padding: 0; } .icoon { display: none; } .hoofd { padding: 22px 16px 60px; } }
 .meta-kaart { padding: 0; }
+
+/* Resultaten */
+.resultaat-tellers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.resultaat-kanaal { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.resultaat-kanaal .kanaal { justify-self: start; color: #fff; font-size: 12px; }
+.resultaat-chips { margin-bottom: 4px; }
+.resultaat-kanaal b { font-size: 28px; line-height: 1.1; color: var(--blauw); }
+.resultaat-best { padding: 6px 18px; }
+.resultaat-best li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rand); }
+.resultaat-best li:last-child { border-bottom: 0; }
+.resultaat-best a { color: var(--tekst-1); text-decoration: none; font-weight: 600; }
+.resultaat-tabel-kaart { overflow-x: auto; padding: 6px 18px; }
+.resultaat-tabel { width: 100%; border-collapse: collapse; font-size: 15px; }
+.resultaat-tabel th { text-align: left; font-size: 13px; color: var(--tekst-3); font-weight: 600; padding: 10px 8px; border-bottom: 1px solid var(--rand); white-space: nowrap; }
+.resultaat-tabel td { padding: 10px 8px; border-bottom: 1px solid var(--rand); vertical-align: top; }
+.resultaat-tabel tr:last-child td { border-bottom: 0; }
+.resultaat-tabel .rechts { text-align: right; font-variant-numeric: tabular-nums; }
+.resultaat-tabel td a { color: var(--tekst-1); text-decoration: none; }
+.cijfers-balk { display: grid; gap: 12px; }
+.cijfers-velden { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .resultaat-tellers, .cijfers-velden { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.resultaat-kanaal b { color: var(--tekst-1); font-weight: 650; letter-spacing: -0.02em; }
+.resultaat-best a { font-weight: 550; }

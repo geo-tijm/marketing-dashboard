@@ -113,7 +113,7 @@
         <li>Ga naar business.facebook.com, Instellingen, Gebruikers, <b>Systeemgebruikers</b>, en maak er een aan (rol: medewerker).</li>
         <li>Geef hem bij <b>Items toewijzen</b> je Facebookpagina, met volledige controle.</li>
         <li>Klik op <b>Token genereren</b>, kies je app (of maak er eerst een op developers.facebook.com, type Zakelijk) en vink aan:
-          pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish. Kies "Nooit verlopen".</li>
+          pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, en voor de resultaten ook instagram_manage_insights en read_insights. Kies "Nooit verlopen".</li>
         <li>Plak de sleutel hieronder.</li>
       </ol>
     </details>
