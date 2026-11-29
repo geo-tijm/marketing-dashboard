@@ -35,9 +35,9 @@
   <section class="kaart">
     <h2>Zo schrijf je</h2>
     <label>Wie ben je en wat doe je?
-      <textarea name="over" maxlength="3000" placeholder="Bijvoorbeeld: ik heb een kleine bakkerij in Zwolle en bak alles zelf, met mijn zus.">{{ old('over', $i['over']) }}</textarea></label>
+      <textarea name="over" maxlength="3000" placeholder="Bijvoorbeeld: installatiebedrijf met acht monteurs. We plaatsen warmtepompen, zonnepanelen en cv-ketels.">{{ old('over', $i['over']) }}</textarea></label>
     <label>Voor wie schrijf je?
-      <textarea name="doelgroep" maxlength="1000" placeholder="Bijvoorbeeld: mensen uit de buurt, en bedrijven die taart voor een feest zoeken.">{{ old('doelgroep', $i['doelgroep']) }}</textarea></label>
+      <textarea name="doelgroep" maxlength="1000" placeholder="Bijvoorbeeld: huiseigenaren in de regio die willen verduurzamen, en bedrijven met een eigen pand.">{{ old('doelgroep', $i['doelgroep']) }}</textarea></label>
     <label>Schrijfregels <span class="klein">(toon, wat wel en wat niet)</span>
       <textarea name="schrijfregels" maxlength="5000" placeholder="Bijvoorbeeld: korte zinnen. Je en jij. Geen emoji's en geen hashtags. Nooit klantnamen noemen zonder toestemming.">{{ old('schrijfregels', $i['schrijfregels']) }}</textarea></label>
     <label>Een post die goed bij je past <span class="klein">(mag leeg)</span>

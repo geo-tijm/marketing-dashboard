@@ -37,7 +37,7 @@ Staat er al iets in het bestand, voeg dan alleen het blok `"marketing": {...}` t
 ## Wat je kunt vragen
 
 - "Lees over_mij en schrijf een LinkedIn-post over wat ik deze week deed."
-- "Zet dit in het logboek: vandaag de nieuwe website van de bakkerij opgeleverd."
+- "Zet dit in het logboek: vandaag een warmtepomp geplaatst in een jaren-30-woning."
 - "Maak van deze drie foto's een post voor Instagram en Facebook, voor zaterdag 10:00."
 - "Welke posts staan er nog als concept?"
 - "Zet post 12 morgenochtend om half negen op LinkedIn."
