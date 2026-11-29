@@ -18,7 +18,7 @@ Een database-server is niet nodig: alles staat in één SQLite-bestand.
 Haal de code op in de map van je (sub)domein, via Git of als zip van GitHub:
 
 ```bash
-git clone https://github.com/<gebruiker>/<repo>.git marketing
+git clone https://github.com/geo-tijm/marketing-dashboard.git marketing
 cd marketing
 composer install --no-dev --optimize-autoloader
 ```

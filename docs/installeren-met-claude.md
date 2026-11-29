@@ -6,7 +6,7 @@ Werk je met Claude Code? Dan kan Claude het meeste werk doen. Jij doet alleen wa
 
 Wil je eerst zien hoe het werkt, zonder server? Open Claude Code in een lege map en plak:
 
-> Haal https://github.com/<gebruiker>/<repo> op in een map `marketingdashboard`. Lees README.md en docs/installeren.md. Installeer het lokaal: `composer install`, dan `php artisan dashboard:installeer --url=http://localhost:8000`, en start het met `php artisan serve`. Vertel me waar ik de code voor /instellen vind. Plaats niets en verander niets buiten die map.
+> Haal https://github.com/geo-tijm/marketing-dashboard op in een map `marketingdashboard`. Lees README.md en docs/installeren.md. Installeer het lokaal: `composer install`, dan `php artisan dashboard:installeer --url=http://localhost:8000`, en start het met `php artisan serve`. Vertel me waar ik de code voor /instellen vind. Plaats niets en verander niets buiten die map.
 
 Je hebt PHP 8.3 en Composer nodig. Heb je die niet, vraag Claude dan om ze te installeren, of gebruik [Laravel Herd](https://herd.laravel.com) (Windows en Mac).
 
@@ -14,7 +14,7 @@ Je hebt PHP 8.3 en Composer nodig. Heb je die niet, vraag Claude dan om ze te in
 
 Zo werkt het als Claude Code via SSH bij je server kan:
 
-> Installeer het marketingdashboard uit https://github.com/<gebruiker>/<repo> op deze server, in de map van het domein https://marketing.jouwbedrijf.nl. Volg docs/installeren.md:
+> Installeer het marketingdashboard uit https://github.com/geo-tijm/marketing-dashboard op deze server, in de map van het domein https://marketing.jouwbedrijf.nl. Volg docs/installeren.md:
 > 1. Haal de code op en draai `composer install --no-dev --optimize-autoloader`.
 > 2. Draai `php artisan dashboard:installeer --url=https://marketing.jouwbedrijf.nl --productie`, daarna `php artisan config:cache` en `php artisan route:cache`.
 > 3. Zeg me hoe ik de document root op de map `public` zet bij mijn hosting, als je dat niet zelf kunt.

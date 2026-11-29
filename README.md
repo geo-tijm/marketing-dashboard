@@ -19,6 +19,8 @@ Gratis en open, onder de MIT-licentie. Je draait het op je eigen hosting, met je
 Eerst lokaal proberen (PHP 8.3 en Composer nodig):
 
 ```bash
+git clone https://github.com/geo-tijm/marketing-dashboard.git
+cd marketing-dashboard
 composer install
 php artisan dashboard:installeer --url=http://localhost:8000
 php artisan serve
